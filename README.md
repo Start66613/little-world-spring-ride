@@ -1,2 +1,3 @@
-# little-world-spring-ride
-Little World · 骑过樱花盛开的河岸 (SVG animation)
+# Little World · 骑过樱花盛开的河岸
+
+单页 SVG 动画：little-world-spring-ride.html
