@@ -868,5 +868,56 @@
   layout();sync();
 })();
 </script>
+<!-- LITTLE_WORKS_NAV -->
+<style>
+#lw-works{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));z-index:2147483647;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.2;color:#fff}
+#lw-works *{box-sizing:border-box}
+#lw-works button{position:static;inset:auto;width:auto;height:auto;margin:0;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:8px 13px;background:rgba(28,22,26,.62);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:500 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .18s,transform .18s}
+#lw-works button:hover{background:rgba(28,22,26,.8)}
+#lw-works button:active{transform:scale(.97)}
+#lw-works button:focus-visible{outline:2px solid #ffe0a3;outline-offset:3px}
+#lw-works .lw-chev{display:inline-block;font-size:10px;opacity:.85;transition:transform .18s}
+#lw-works.is-open .lw-chev{transform:rotate(180deg)}
+#lw-works-menu{position:absolute;top:calc(100% + 8px);right:0;width:258px;max-width:calc(100vw - 28px);padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:rgba(26,21,24,.9);box-shadow:0 14px 40px rgba(0,0,0,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;overflow:hidden}
+#lw-works.is-open #lw-works-menu{display:block}
+#lw-works-menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;color:#fff;text-decoration:none;font:400 13px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;white-space:nowrap}
+#lw-works-menu a:hover,#lw-works-menu a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+#lw-works-menu a[aria-current="page"]{background:rgba(255,217,150,.16);color:#ffe2ad}
+#lw-works-menu a[aria-current="page"]::after{content:"●";font-size:8px;color:#ffe2ad}
+#lw-works-menu .lw-small{display:block;font-size:10px;opacity:.6;margin-top:2px}
+@media(max-width:520px){#lw-works{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}#lw-works button{padding:7px 11px;font-size:12px}#lw-works-menu a{font-size:12px;padding:9px 9px}}
+</style>
+<div id="lw-works">
+  <button type="button" id="lw-works-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lw-works-menu" title="切换作品">
+    <span class="lw-label">作品 1/4</span><span class="lw-chev">▾</span>
+  </button>
+  <nav id="lw-works-menu" aria-label="作品列表">
+    <a href="index.html" data-work="index.html"><span>春日河岸<span class="lw-small">Little World · Spring Ride</span></span></a>
+    <a href="Mooncrossing.html" data-work="Mooncrossing.html"><span>月渡<span class="lw-small">Mooncrossing</span></span></a>
+    <a href="pelican-ride.html" data-work="pelican-ride.html"><span>鹈鹕的海岸骑行<span class="lw-small">Pelican Ride</span></span></a>
+    <a href="armadillo-ride.html" data-work="armadillo-ride.html"><span>犰狳骑行记 · 仙人掌小径<span class="lw-small">Armadillo Ride</span></span></a>
+  </nav>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('lw-works');if(!root)return;
+  var btn=document.getElementById('lw-works-btn'),menu=document.getElementById('lw-works-menu');
+  var label=btn.querySelector('.lw-label');
+  var links=[].slice.call(menu.querySelectorAll('a'));
+  var path=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  if(path==='')path='index.html';
+  var current=links.filter(function(a){return a.getAttribute('data-work').toLowerCase()===path})[0]||links[0];
+  current.setAttribute('aria-current','page');
+  if(label)label.textContent='作品 '+(links.indexOf(current)+1)+'/'+links.length;
+  function close(){root.classList.remove('is-open');btn.setAttribute('aria-expanded','false')}
+  function open(){root.classList.add('is-open');btn.setAttribute('aria-expanded','true')}
+  btn.addEventListener('click',function(e){e.stopPropagation();if(root.classList.contains('is-open'))close();else open()});
+  document.addEventListener('click',function(e){if(!root.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  root.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')e.stopPropagation()});
+  links.forEach(function(a){a.addEventListener('click',close)});
+})();
+</script>
+
 </body>
 </html>
